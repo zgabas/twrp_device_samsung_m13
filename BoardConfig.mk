@@ -31,9 +31,6 @@ TARGET_CPU_SMP := true
 ENABLE_CPUSETS := true
 ENABLE_SCHEDBOOST := true
 
-# APEX
-DEXPREOPT_GENERATE_APEX_IMAGE := true
-
 # Assert
 TARGET_OTA_ASSERT_DEVICE := m13,m13ub,m13nsxx,m13nseea,m13ins,SM-M135M,SM-M135F
 
@@ -78,7 +75,8 @@ TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
 TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb.img
 BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo.img
 BOARD_MKBOOTIMG_ARGS += --dtb $(TARGET_PREBUILT_DTB)
-BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+BOARD_INCLUDE_DTB_IN_BOOTIMG :=
+BOARD_KERNEL_SEPARATED_DTBO :=
 BOARD_INCLUDE_RECOVERY_DTBO := true
 else
 TARGET_KERNEL_CONFIG := exynos850-m13nsxx_defconfig
@@ -114,8 +112,7 @@ BOARD_SAMSUNG_DYNAMIC_PARTITIONS_PARTITION_LIST := \
     vendor \
     product \
     odm \
-    vendor_dlkm \
-    system_dlkm
+    vendor_dlkm
 
 # Recovery & Filesystems
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery/root/system/etc/recovery.fstab
