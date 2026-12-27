@@ -5,7 +5,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 # Device Tree for Samsung Galaxy M13 (SM-M135M / m13ub)
-# Based on official Stock ROM: m13ub-user 13 TP1A.220624.014 M135MUBS4CWK1 release-keys
+# Based on Android 14 / One UI 6.1 Stock ROM (Binary C, Nov 2025 - Linux 4.19.198-28701120)
 # SoC: Samsung Exynos 850 (s5e3830 / universal3830)
 #
 
@@ -27,9 +27,11 @@ TARGET_CPU_VARIANT := cortex-a53
 TARGET_CPU_VARIANT_RUNTIME := cortex-a55
 
 TARGET_USES_64_BIT_BINDER := true
+TARGET_SUPPORTS_64_BIT_APPS := false
 TARGET_CPU_SMP := true
 ENABLE_CPUSETS := true
 ENABLE_SCHEDBOOST := true
+AB_OTA_UPDATER := false
 
 # Assert
 TARGET_OTA_ASSERT_DEVICE := m13,m13ub,m13nsxx,m13nseea,m13ins,SM-M135M,SM-M135F
@@ -43,13 +45,18 @@ TARGET_NO_BOOTLOADER := true
 TARGET_NO_RADIOIMAGE := true
 TARGET_USES_UEFI := false
 
-# Display (6.6" 1080x2408 PLS LCD, 60Hz)
+# Display (6.6" 1080x2408 PLS LCD, 60Hz, Infinity-V notch)
 TARGET_SCREEN_WIDTH := 1080
 TARGET_SCREEN_HEIGHT := 2408
 TARGET_SCREEN_DENSITY := 450
 TARGET_RECOVERY_PIXEL_FORMAT := ABGR_8888
+BOARD_USES_EXYNOS := true
+BOARD_USES_EXYNOS_DISPLAY := true
+TARGET_USES_HWC2 := true
+TW_Y_OFFSET := 60
+TW_H_OFFSET := -60
 
-# Kernel (Extracted from SM-M135M Stock ROM M135MUBS4CWK1 - Linux 4.19.198 ARM64)
+# Kernel (Android 14 / One UI 6.1 Binary C - Linux 4.19.198-28701120 ARM64)
 BOARD_BOOTIMG_HEADER_VERSION := 2
 BOARD_KERNEL_BASE := 0x10000000
 BOARD_KERNEL_PAGESIZE := 2048
@@ -97,8 +104,11 @@ BOARD_HAS_LARGE_FILESYSTEM := true
 BOARD_USES_METADATA_PARTITION := true
 BOARD_SYSTEMIMAGE_PARTITION_TYPE := ext4
 BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
-BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := f2fs
 TARGET_COPY_OUT_VENDOR := vendor
+BOARD_ROOT_EXTRA_FOLDERS := cache carrier data_mirror efs keyrefuge linkerconfig metadata omr optics prism spu
+BOARD_SUPPRESS_SECURE_ERASE := true
+BOARD_USE_SPARSE_IMAGES := true
 
 # Dynamic Partitions (super)
 # Note: Verify exact super partition size on your specific SM-M135M binary via:
@@ -148,9 +158,9 @@ TW_INCLUDE_FBE_METADATA_DECRYPT := false
 TW_THEME := portrait_hdpi
 TW_FRAMERATE := 60
 TW_BRIGHTNESS_PATH := "/sys/class/backlight/panel/brightness"
-TW_MAX_BRIGHTNESS := 400
-TW_DEFAULT_BRIGHTNESS := 200
-TW_SCREEN_BLANK_ON_BOOT := true
+TW_MAX_BRIGHTNESS := 306
+TW_DEFAULT_BRIGHTNESS := 128
+TW_NO_SCREEN_TIMEOUT := true
 TW_STATUS_ICONS_ALIGN := center
 TW_CUSTOM_CPU_POS := "50"
 TW_CUSTOM_CLOCK_POS := "300"

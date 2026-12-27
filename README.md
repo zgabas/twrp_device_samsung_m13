@@ -6,9 +6,9 @@ Device tree para compilar **TWRP 12.1** (ou **OrangeFox R11.1**) para o **Samsun
 
 Os binários em `prebuilt/` (`kernel`, `dtb.img`, `dtbo.img`) e os parâmetros de boot/partição foram extraídos da Stock ROM oficial:
 
-- **Modelo:** `SM-M135M` (`m13ub`)
-- **Build:** `m13ub-user 13 TP1A.220624.014 M135MUBS4CWK1 release-keys`
-- **Kernel Stock:** `Linux 4.19.198-26037683-abM135MUBS4CWK1` (ARM64 `Image`)
+- **Modelo:** `SM-M135M` (`m13ub`, compatível com `m13nsxx`)
+- **Base Stock:** Android 14 / One UI 6.1 — Binário C (`UP1A.231005.007`, `M135MUBSCEYK1` / `M135FXXSCEYK2`, nov/2025)
+- **Kernel Stock:** `Linux 4.19.198-28701120` (ARM64 `Image`)
 - **SoC:** Samsung Exynos 850 (`s5e3830` / `universal3830`)
 - **Tela:** 6.6" PLS LCD, 1080×2408 (450 dpi, 60Hz)
 - **Boot Header:** v2 (`base=0x10000000`, `pagesize=2048`, `kernel_offset=0x00008000`, `ramdisk_offset=0x01000000`, `tags_offset=0x00000100`)
