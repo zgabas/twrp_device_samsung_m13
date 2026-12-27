@@ -1,0 +1,5 @@
+on init
+    # Unlink /efs -> /mnt/vendor/efs symlink so TWRP can mount /efs and /sec_efs directly
+    rm /efs
+    mkdir /efs
+    mkdir /sec_efs

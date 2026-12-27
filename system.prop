@@ -1,0 +1,23 @@
+#
+# System properties for TWRP on Samsung Galaxy M13 (SM-M135M / m13ub)
+#
+
+# ADB & USB
+ro.adb.secure=0
+ro.secure=0
+ro.debuggable=1
+persist.sys.usb.config=mtp,adb
+sys.usb.configfs=1
+sys.usb.controller=13600000.dwc3
+
+# Platform & Hardware
+ro.board.platform=universal3830
+ro.hardware=exynos850
+ro.product.board=exynos850
+ro.boot.dynamic_partitions=true
+
+# Display
+ro.sf.lcd_density=450
+
+# Crypto / FBE
+ro.crypto.state=unsupported
