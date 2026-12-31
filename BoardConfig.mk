@@ -93,12 +93,12 @@ BOARD_KERNEL_SEPARATED_DTBO := true
 BOARD_INCLUDE_RECOVERY_DTBO := true
 endif
 
-# Ramdisk compression (LZ4 legacy supported by stock Samsung 4.19 kernel)
-BOARD_RAMDISK_USE_LZ4 := true
+# Ramdisk compression (gzip keeps OrangeFox 12.1 inside the 53MB recovery partition)
+# BOARD_RAMDISK_USE_LZ4 := true
 
 # Partitions
 BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
-BOARD_BOOTIMAGE_PARTITION_SIZE := 55574528
+BOARD_BOOTIMAGE_PARTITION_SIZE := 46137344
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 55574528
 BOARD_HAS_LARGE_FILESYSTEM := true
 BOARD_USES_METADATA_PARTITION := true
@@ -200,3 +200,6 @@ TW_INCLUDE_FB2PNG := false
 TW_INCLUDE_DUMLOCK := false
 TW_INCLUDE_INJECTTWRP := false
 BOARD_HAS_NO_REAL_SDCARD := true
+
+# Binary E (M135MUBSEEZE2) exact bootimg header params
+BOARD_MKBOOTIMG_ARGS += --board SRPVB22A014 --os_version 14.0.0 --os_patch_level 2026-05
